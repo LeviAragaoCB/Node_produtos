@@ -5,7 +5,8 @@ const pool = new Pool({
     host: 'localhost',
     port: '5433',
     user: 'postgres',
-    password: "123"
+    password: '123',
+    database: 'products_api'
 });
 
 try {
@@ -15,3 +16,9 @@ try {
     console.log('Erro ao conectar ao de dados:', error)
     // console.log('Erro ao conectar ao de dados: ${error}')
 }
+
+/* Fazer um select para testar a conexão */
+
+const result = await pool.query('SELECT * FROM produtos');
+console.log(`Resultado ${result}`);
+
