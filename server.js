@@ -24,8 +24,8 @@ try {
 
 /* Fazer um select para testar a conexão */
 
-const result = await pool.query('SELECT * FROM produtos');
-console.log(`Resultado ${result.rows}`);
+/* const result = await pool.query('SELECT * FROM produtos');
+console.log(`Resultado ${result.rows}`); */
 
 
 /* Criando uma api com express */
@@ -71,7 +71,7 @@ app.post('/produto', async (req, res) => {
 });
 
 // Atualizar produto
-app.put('/produtos', async (req, res) => {
+app.put('/produto/:id', async (req, res) => {
   const { id } = req.params;
   const { nome, preco } = req.body;
   try {
